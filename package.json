@@ -1,0 +1,14 @@
+{
+  "name": "warlike-designer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WarLike Designer — éditeur graphique dans le navigateur : pochettes, affiches, visuels.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser/app.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
