@@ -14,7 +14,7 @@ npm run test:browser     # parcours complet, export PNG comparé au pixel
 ## Interdit ici
 
 - Changer le format du document sans numéro de version ni migration : les projets déjà enregistrés et les fichiers `.wdesign.json` doivent se rouvrir (WL-DATA-001). Clé à protéger : `warlike.designer.v1`.
-- Accepter un fichier sur la foi de son extension : un projet importé est revérifié champ par champ, une image est jugée sur son contenu (WL-WEB-003).
+- Accepter un fichier sur la foi de son extension : un projet importé est revérifié champ par champ, et une image n'est acceptée que comme PNG, JPEG ou WEBP intégré au document (WL-WEB-003).
 - Écrire dans un SVG du texte non échappé (WL-WEB-006).
 - Polices, images ou scripts chargés depuis un autre site (WL-WEB-004) ; toute police ajoutée est copiée ici avec sa licence (WL-REPO-004).
 - Modèles ou exemples qui reprennent un logo, une pochette ou une marque existante.
