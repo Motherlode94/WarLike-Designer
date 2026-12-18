@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr" data-warlike-app="warlike-designer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11141b">
+<meta name="description" content="WarLike Designer — éditeur graphique dans le navigateur : pochettes, affiches et visuels, exportés en PNG ou SVG.">
+<title>WarLike Designer</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>DESIGNER</strong><span>WarLike</span></div>
+  <div class="group">
+    <button type="button" id="newDoc">Nouveau</button>
+    <label class="file">Ouvrir<input type="file" id="openFile" accept="application/json,.json"></label>
+    <button type="button" id="saveFile">Enregistrer le projet</button>
+  </div>
+  <div class="group">
+    <button type="button" id="undo" title="Annuler (Ctrl+Z)">↶ Annuler</button>
+    <button type="button" id="redo" title="Rétablir (Ctrl+Maj+Z)">↷ Rétablir</button>
+  </div>
+  <div class="group">
+    <button type="button" id="exportPng" class="primary">Exporter en PNG</button>
+    <button type="button" id="exportSvg">Exporter en SVG</button>
+  </div>
+</header>
+<p id="message" class="message" role="status"></p>
+<main class="workspace">
+  <aside class="panel" aria-label="Calques">
+    <h2>Ajouter</h2>
+    <div class="tools">
+      <button type="button" data-add="text">Texte</button>
+      <button type="button" data-add="rect">Rectangle</button>
+      <button type="button" data-add="ellipse">Ellipse</button>
+      <label class="file">Image<input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp"></label>
+    </div>
+    <h2>Calques</h2>
+    <ul id="layers" class="layers"></ul>
+    <p id="noLayers" class="muted">Aucun calque. Ajoute un texte, une forme ou une image.</p>
+  </aside>
+  <section class="stage-wrap" aria-label="Page">
+    <div id="stage" class="stage" tabindex="0" aria-label="Page du document : clique un calque pour le sélectionner, glisse pour le déplacer, flèches pour l'ajuster">
+      <img id="view" alt="" draggable="false">
+      <div id="frame" class="frame" hidden><span class="handle" id="handle" title="Redimensionner"></span></div>
+    </div>
+    <p id="pageInfo" class="muted"></p>
+  </section>
+  <aside class="panel" aria-label="Propriétés">
+    <h2 id="propsTitle">Document</h2>
+    <form id="props" autocomplete="off"></form>
+  </aside>
+</main>
+<footer>Tout reste dans ce navigateur : aucune image n'est envoyée. Les polices sont celles de l'appareil ; un export peut donc différer d'un appareil à l'autre.</footer>
+
+<dialog id="newDialog">
+  <form method="dialog" id="newForm">
+    <h2>Nouveau document</h2>
+    <label>Nom<input name="name" maxlength="80" value="Sans titre"></label>
+    <label>Format<select name="preset" id="presetSelect"></select></label>
+    <p class="muted">Le document en cours sera remplacé. Enregistre le projet d'abord si tu veux le garder.</p>
+    <div class="buttons"><button value="cancel">Annuler</button><button value="create" class="primary">Créer</button></div>
+  </form>
+</dialog>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
